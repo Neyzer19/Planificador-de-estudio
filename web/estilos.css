@@ -1,0 +1,161 @@
+:root {
+  --fondo: #f3f5fb;
+  --tarjeta: #ffffff;
+  --texto: #1f2430;
+  --suave: #667085;
+  --borde: #dfe3ee;
+  --acento: #4f46e5;
+  --acento-oscuro: #4338ca;
+  --ok: #157f4b;
+  --error: #b42318;
+  --radio: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+.oculto { display: none !important; }
+
+/* Encabezado */
+.encabezado {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  padding: 28px 20px;
+  text-align: center;
+}
+.encabezado h1 { margin: 0 0 6px; font-size: 1.7rem; }
+.encabezado p  { margin: 0; opacity: 0.9; }
+
+/* Avisos y mensajes */
+.aviso {
+  max-width: 1100px;
+  margin: 16px auto 0;
+  padding: 10px 16px;
+  background: #fff7e0;
+  border: 1px solid #f3d58a;
+  border-radius: var(--radio);
+  color: #6b4e00;
+  font-size: 0.92rem;
+}
+.mensaje {
+  max-width: 1100px;
+  margin: 12px auto 0;
+  padding: 10px 16px;
+  border-radius: var(--radio);
+  font-weight: 600;
+}
+.mensaje.ok    { background: #e6f6ee; color: var(--ok); border: 1px solid #b5e2c9; }
+.mensaje.error { background: #fdecea; color: var(--error); border: 1px solid #f4b8b2; }
+
+/* Cuadrícula principal */
+.contenedor {
+  max-width: 1100px;
+  margin: 18px auto 30px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(20, 30, 60, 0.06);
+}
+.tarjeta.ancha { grid-column: 1 / -1; }
+.tarjeta h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.tarjeta h3 { margin: 22px 0 8px; font-size: 1rem; color: var(--suave); }
+
+/* Formularios */
+.formulario { display: grid; gap: 12px; }
+.formulario label, .fila label { font-size: 0.88rem; color: var(--suave); display: grid; gap: 4px; }
+.fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.fila label { display: block; width: 100%; }
+
+input, select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+  min-width: 0;
+}
+input:focus, select:focus {
+  outline: 2px solid #c7c3fa;
+  border-color: var(--acento);
+}
+.fila input { flex: 1; }
+
+/* Botones */
+.boton {
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--acento);
+  color: #fff;
+  cursor: pointer;
+}
+.boton:hover { background: var(--acento-oscuro); }
+.boton-chico { padding: 5px 12px; font-size: 0.85rem; }
+
+/* Listas */
+.lista { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fafbff;
+}
+.lista li.hecha { opacity: 0.6; }
+.lista li.hecha .titulo { text-decoration: line-through; }
+.dato { min-width: 0; }
+.titulo { font-weight: 600; overflow-wrap: anywhere; }
+.detalle { font-size: 0.85rem; color: var(--suave); }
+
+.etiqueta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.etiqueta.Bajo  { background: #e6f6ee; color: #157f4b; }
+.etiqueta.Medio { background: #fff3d6; color: #8a5a00; }
+.etiqueta.Alto  { background: #fde7e5; color: #b42318; }
+
+.contador { font-size: 0.85rem; color: var(--suave); font-weight: 400; }
+.vacio { color: var(--suave); margin: 6px 0; }
+
+/* Horario */
+.cabecera-horario { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cabecera-horario h2 { margin: 0; }
+.resumen { margin: 12px 0; font-weight: 600; color: var(--acento-oscuro); }
+.tabla-scroll { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--borde); }
+th { font-size: 0.82rem; color: var(--suave); text-transform: uppercase; letter-spacing: 0.03em; }
+.barra { background: #ecebfd; border-radius: 999px; height: 10px; min-width: 120px; overflow: hidden; }
+.barra div { background: var(--acento); height: 100%; }
+
+.pie { text-align: center; color: var(--suave); font-size: 0.85rem; padding: 0 16px 28px; }
+
+@media (max-width: 520px) {
+  .encabezado h1 { font-size: 1.35rem; }
+  .lista li { flex-wrap: wrap; }
+}

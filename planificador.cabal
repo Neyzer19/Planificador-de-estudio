@@ -1,0 +1,28 @@
+cabal-version:      2.4
+name:               planificador
+version:            0.1.0.0
+build-type:         Simple
+
+executable planificador
+    main-is:          Main.hs
+    hs-source-dirs:   app, src
+    other-modules:    Tipos, Prioridad, Reglas, Planificador, BaseDatos, Api
+    build-depends:    base, time, sqlite-simple, scotty, aeson, http-types, warp, text
+    ghc-options:      -threaded
+    default-language: Haskell2010
+
+test-suite pruebas
+    type:             exitcode-stdio-1.0
+    main-is:          Pruebas.hs
+    hs-source-dirs:   test, src
+    other-modules:    Tipos, Prioridad, Reglas, Planificador
+    build-depends:    base, time
+    default-language: Haskell2010
+
+test-suite pruebas-bd
+    type:             exitcode-stdio-1.0
+    main-is:          PruebasBD.hs
+    hs-source-dirs:   test, src
+    other-modules:    Tipos, Prioridad, Reglas, Planificador, BaseDatos
+    build-depends:    base, time, sqlite-simple
+    default-language: Haskell2010

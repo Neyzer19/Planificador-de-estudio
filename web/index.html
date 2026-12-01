@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planificador Inteligente de Estudio</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1>Planificador Inteligente de Estudio</h1>
+    <p>Registra tus materias y tareas, y obtén un horario de estudio.</p>
+  </header>
+
+  <div id="aviso-demo" class="aviso oculto">
+    Modo demostración: los datos viven solo en esta página y el horario es un ejemplo fijo.
+    En la siguiente fase lo calculará Haskell.
+  </div>
+
+  <div id="mensaje" class="mensaje oculto" role="status"></div>
+
+  <main class="contenedor">
+
+    <section class="tarjeta">
+      <h2>Horas disponibles</h2>
+      <form id="form-horas" class="fila">
+        <label for="input-horas">Horas para estudiar</label>
+        <input id="input-horas" type="number" min="0" step="0.25" required>
+        <button type="submit" class="boton">Guardar</button>
+      </form>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Materias</h2>
+      <form id="form-materia" class="formulario">
+        <label>Nombre
+          <input id="materia-nombre" type="text" maxlength="60" required>
+        </label>
+        <label>Dificultad
+          <select id="materia-dificultad">
+            <option value="Bajo">Bajo</option>
+            <option value="Medio" selected>Medio</option>
+            <option value="Alto">Alto</option>
+          </select>
+        </label>
+        <button type="submit" class="boton">Agregar materia</button>
+      </form>
+      <ul id="lista-materias" class="lista"></ul>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Nueva actividad</h2>
+      <form id="form-actividad" class="formulario">
+        <label>Título
+          <input id="actividad-titulo" type="text" maxlength="80" required>
+        </label>
+        <label>Materia
+          <select id="actividad-materia" required></select>
+        </label>
+        <label>Fecha de entrega o examen
+          <input id="actividad-fecha" type="date" required>
+        </label>
+        <label>Tiempo estimado (horas)
+          <input id="actividad-horas" type="number" min="0.25" step="0.25" required>
+        </label>
+        <button type="submit" class="boton">Agregar actividad</button>
+      </form>
+    </section>
+
+    <section class="tarjeta ancha">
+      <h2>Actividades pendientes <span id="cuenta-pendientes" class="contador"></span></h2>
+      <p id="vacio-pendientes" class="vacio oculto">No tienes actividades pendientes.</p>
+      <ul id="lista-pendientes" class="lista"></ul>
+
+      <h3>Completadas <span id="cuenta-completadas" class="contador"></span></h3>
+      <ul id="lista-completadas" class="lista"></ul>
+    </section>
+
+    <section class="tarjeta ancha">
+      <div class="cabecera-horario">
+        <h2>Horario de estudio</h2>
+        <button id="boton-horario" type="button" class="boton">Generar horario</button>
+      </div>
+      <p id="resumen-horario" class="resumen oculto"></p>
+      <p id="vacio-horario" class="vacio oculto"></p>
+      <div id="tabla-horario" class="tabla-scroll"></div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    Proyecto de Programación Lógica Funcional: la lógica de planificación está escrita en Haskell.
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
